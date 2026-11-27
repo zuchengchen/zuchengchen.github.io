@@ -250,7 +250,7 @@ redirect_from:
     </div>
     <div class="publication-list">
       <article>
-        <a href="/publication/180110327">Merger Rate Distribution of Primordial-Black-Hole Binaries</a>
+        <a href="https://arxiv.org/abs/1801.10327">Merger Rate Distribution of Primordial-Black-Hole Binaries</a>
         <span>Astrophysical Journal, 2018 · arXiv:1801.10327</span>
       </article>
       <article>
@@ -258,15 +258,15 @@ redirect_from:
         <span>Physical Review Letters, 2020 · arXiv:1910.12239</span>
       </article>
       <article>
-        <a href="/publication/220507194">Search for the Gravitational-wave Background from Cosmic Strings with the Parkes Pulsar Timing Array Second Data Release</a>
+        <a href="https://arxiv.org/abs/2205.07194">Search for the Gravitational-wave Background from Cosmic Strings with the Parkes Pulsar Timing Array Second Data Release</a>
         <span>Astrophysical Journal, 2022 · arXiv:2205.07194</span>
       </article>
       <article>
-        <a href="/publication/230714911">Probing the equation of state of the early Universe with pulsar timing arrays</a>
+        <a href="https://arxiv.org/abs/2307.14911">Probing the equation of state of the early Universe with pulsar timing arrays</a>
         <span>Journal of Cosmology and Astroparticle Physics, 2023 · arXiv:2307.14911</span>
       </article>
       <article>
-        <a href="/publication/240109818">Probing the speed of scalar-induced gravitational waves with pulsar timing arrays</a>
+        <a href="https://arxiv.org/abs/2401.09818">Probing the speed of scalar-induced gravitational waves with pulsar timing arrays</a>
         <span>Physical Review D, 2024 · arXiv:2401.09818</span>
       </article>
     </div>

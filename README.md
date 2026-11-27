@@ -2,8 +2,6 @@ A Github Pages template for academic websites. This was forked (then detached) b
 
 I think I've got things running smoothly and fixed some major bugs, but feel free to file issues or make pull requests if you want to improve the generic template / theme.
 
-### Note: if you are using this repo and now get a notification about a security vulnerability, delete the Gemfile.lock file. 
-
 # Instructions
 
 1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
@@ -12,17 +10,31 @@ I think I've got things running smoothly and fixed some major bugs, but feel fre
 1. Set site-wide configuration and create content & metadata (see below -- also see [this set of diffs](http://archive.is/3TPas) showing what files were changed to set up [an example site](https://getorg-testacct.github.io) for a user with the username "getorg-testacct")
 1. Upload any files (like PDFs, .zip files, etc.) to the files/ directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.  
 1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
+1. Maintain publication and talk records in `_publications/` and `_talks/`. See the content generation commands below to import your own TSV files.
 
 See more info at https://academicpages.github.io/
 
-## To run locally (not on GitHub Pages, to serve on your own computer)
+## Local development
 
-1. Clone the repository and made updates as detailed above
-1. Make sure you have ruby-dev, bundler, and nodejs installed: `sudo apt install ruby-dev ruby-bundler nodejs`
-1. Run `bundle clean` to clean up the directory (no need to run `--force`)
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `bundle exec jekyll liveserve` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
+Use Ruby 3.4 and Bundler. Install the versions recorded in `Gemfile.lock` and start the preview from the repository root.
+
+```sh
+BUNDLE_FROZEN=1 bundle install
+bundle exec jekyll serve --livereload --config _config.yml,_config.dev.yml
+```
+
+Open `http://localhost:4000/`. For a production build, run `JEKYLL_ENV=production bundle exec jekyll build`. The site treats invalid YAML front matter as a build error.
+
+## Content generation
+
+With Python 3, run the scripts from the repository root with your TSV files and an output directory outside the site.
+
+```sh
+python3 markdown_generator/publications.py --input /path/to/publications.tsv --output-dir /tmp/site-publications
+python3 markdown_generator/talks.py --input /path/to/talks.tsv --output-dir /tmp/site-talks
+```
+
+The TSV files in `markdown_generator/` are examples. Review the generated Markdown before moving it into the publication or talk collection.
 
 # Changelog -- bugfixes and enhancements
 

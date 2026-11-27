@@ -105,6 +105,8 @@ html[data-lang="zh"] h3.lang-zh {
 
   nav {
     flex: 1 1 auto;
+    min-width: 0;
+    min-height: 2.5rem;
     background: transparent;
   }
 
@@ -168,6 +170,10 @@ html[data-lang="zh"] h3.lang-zh {
 
 .greedy-nav button {
   background: rgba($cosmos-gold, 0.14);
+
+  .navicon {
+    display: block;
+  }
 }
 
 .page__footer {
@@ -613,6 +619,7 @@ html[data-lang="zh"] h3.lang-zh {
 
 .academic-section--contact h2 {
   font-size: clamp(1.6rem, 3vw, 2.7rem);
+  overflow-wrap: anywhere;
 }
 
 .academic-page-shell {
@@ -662,6 +669,7 @@ html[data-lang="zh"] h3.lang-zh {
 
 .academic-archive-list .archive__item {
   padding: 1rem 1.1rem;
+  overflow-wrap: anywhere;
   border: 1px solid rgba(#2a241c, 0.12);
   border-radius: 8px;
   background: rgba(#fff, 0.62);
@@ -711,8 +719,12 @@ html[data-lang="zh"] h3.lang-zh {
 }
 
 @media (max-width: 720px) {
-  .masthead__menu-item--lg .nav-cn {
-    display: none;
+  .masthead__menu-item--lg {
+    padding-right: 0.5rem;
+
+    .nav-cn {
+      display: none;
+    }
   }
 
   .masthead__menu {

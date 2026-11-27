@@ -9,15 +9,18 @@ Academic personal website for Zu-Cheng Chen (陈祖成), built on the academicpa
 ## Common Commands
 
 ### Local Development
+
+Use Ruby 3.4 and Bundler with `Gemfile.lock`.
+
 ```bash
 # Install dependencies
-bundle install
+BUNDLE_FROZEN=1 bundle install
 
 # Serve locally with live reload (localhost:4000)
-bundle exec jekyll liveserve
+bundle exec jekyll serve --livereload --config _config.yml,_config.dev.yml
 
-# Standard serve without live reload
-bundle exec jekyll serve
+# Production build
+JEKYLL_ENV=production bundle exec jekyll build
 ```
 
 ### JavaScript Build
@@ -27,10 +30,12 @@ npm run watch:js    # Watch for JS changes
 ```
 
 ### Content Generation
-Python scripts in `markdown_generator/` convert TSV data to markdown:
+
+From the repository root, use Python 3 and pass your TSV input and a temporary output directory.
+
 ```bash
-python markdown_generator/publications.py   # Generate publication pages from publications.tsv
-python markdown_generator/talks.py          # Generate talk pages from talks.tsv
+python3 markdown_generator/publications.py --input /path/to/publications.tsv --output-dir /tmp/site-publications
+python3 markdown_generator/talks.py --input /path/to/talks.tsv --output-dir /tmp/site-talks
 ```
 
 ## Architecture
@@ -59,7 +64,6 @@ python markdown_generator/talks.py          # Generate talk pages from talks.tsv
 
 ## Content Workflow
 
-1. Add structured data to TSV files in `markdown_generator/`
-2. Run Python scripts to generate markdown files
-3. Markdown files use YAML front matter for metadata
-4. Push to master branch for automatic GitHub Pages deployment
+1. Maintain the Markdown and YAML front matter in `_publications/` and `_talks/`.
+2. For TSV imports, generate into a separate directory and review the records before adding them to the site collections. The bundled TSV files are examples.
+3. Build with Jekyll to validate the records and review the preview before publishing.

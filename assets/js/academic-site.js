@@ -6,22 +6,20 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function preferredLanguage() {
-    var saved = window.localStorage && window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "en" || saved === "zh") return saved;
+    try {
+      var storage = window.localStorage;
+      var saved = storage && storage.getItem(STORAGE_KEY);
+      if (saved === "en" || saved === "zh") return saved;
+    } catch (error) {
+      // Use the browser preference when storage is unavailable.
+    }
 
-    var languages = [];
-    if (navigator.languages && navigator.languages.length) {
-      languages = languages.concat(Array.prototype.slice.call(navigator.languages));
+    var language = (navigator.languages && navigator.languages[0]) ||
+      navigator.language || navigator.userLanguage;
+    if (!language && window.Intl && Intl.DateTimeFormat) {
+      language = Intl.DateTimeFormat().resolvedOptions().locale;
     }
-    if (navigator.language) languages.push(navigator.language);
-    if (navigator.userLanguage) languages.push(navigator.userLanguage);
-    if (window.Intl && Intl.DateTimeFormat) {
-      var locale = Intl.DateTimeFormat().resolvedOptions().locale;
-      if (locale) languages.push(locale);
-    }
-    return languages.some(function (language) {
-      return /^zh\b/i.test(language);
-    }) ? "zh" : "en";
+    return /^zh\b/i.test(language) ? "zh" : "en";
   }
 
   function applyLanguage(lang) {
@@ -34,6 +32,7 @@
       var value = node.getAttribute("data-i18n-" + next);
       if (value !== null) node.textContent = value;
     });
+    if (typeof window.updateNav === "function") window.updateNav();
 
     var toggles = document.querySelectorAll("[data-language-toggle]");
     Array.prototype.forEach.call(toggles, function (toggle) {
@@ -51,8 +50,13 @@
       var button = event.target.closest && event.target.closest(".language-toggle [data-lang-option]");
       if (!button) return;
       var lang = button.getAttribute("data-lang-option");
-      if (window.localStorage) window.localStorage.setItem(STORAGE_KEY, lang);
       applyLanguage(lang);
+      try {
+        var storage = window.localStorage;
+        if (storage) storage.setItem(STORAGE_KEY, lang);
+      } catch (error) {
+        // Changing the visible language does not depend on saving it.
+      }
     });
   }
 
@@ -66,6 +70,7 @@
     if (!canvas || !canvas.getContext) return;
 
     var context = canvas.getContext("2d");
+    if (!context) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var width = 0;
     var height = 0;
