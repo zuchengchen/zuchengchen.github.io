@@ -105,17 +105,22 @@ redirect_from:
     <div class="metric-panel" aria-label="Academic metrics">
       <div>
         <strong>48</strong>
-        <span class="lang-en">first-author or corresponding-author papers</span>
-        <span class="lang-zh">第一作者或通讯作者论文</span>
+        <span class="lang-en">papers as first, corresponding, or co-corresponding author</span>
+        <span class="lang-zh">第一作者或（共同）通讯作者论文</span>
       </div>
       <div>
-        <strong>2600+</strong>
+        <strong>2,600+</strong>
         <span class="lang-en">citations</span>
-        <span class="lang-zh">引用</span>
+        <span class="lang-zh">引用次数</span>
       </div>
       <div>
         <strong>30</strong>
-        <span>h-index</span>
+        <span class="lang-en">h-index</span>
+        <span class="lang-zh">h 指数</span>
+      </div>
+      <div>
+        <span class="lang-en">As of <time datetime="2026-03">March 2026</time>. Citation count and h-index are from INSPIRE-HEP.</span>
+        <span class="lang-zh">统计截至 <time datetime="2026-03">2026 年 3 月</time>。引用次数和 h 指数来自 INSPIRE-HEP。</span>
       </div>
     </div>
   </section>
@@ -258,6 +263,10 @@ redirect_from:
         <span>Physical Review Letters, 2020 · arXiv:1910.12239</span>
       </article>
       <article>
+        <a href="/publication/2101.06869/">Non-tensorial gravitational wave background in NANOGrav 12.5-year data set</a>
+        <span>Science China Physics, Mechanics &amp; Astronomy, 2021</span>
+      </article>
+      <article>
         <a href="https://arxiv.org/abs/2205.07194">Search for the Gravitational-wave Background from Cosmic Strings with the Parkes Pulsar Timing Array Second Data Release</a>
         <span>Astrophysical Journal, 2022 · arXiv:2205.07194</span>
       </article>
@@ -269,11 +278,26 @@ redirect_from:
         <a href="https://arxiv.org/abs/2401.09818">Probing the speed of scalar-induced gravitational waves with pulsar timing arrays</a>
         <span>Physical Review D, 2024 · arXiv:2401.09818</span>
       </article>
+      <article>
+        <a href="/publication/2507.15701/">GW231123 mass gap event and the primordial black hole scenario</a>
+        <span>Physical Review D, 2025</span>
+      </article>
     </div>
-    <a class="text-link" href="/publications/">
-      <span class="lang-en">View full publication list</span>
-      <span class="lang-zh">查看完整论文列表</span>
-    </a>
+    <p>
+      <span class="lang-en">The publication list covers published works indexed by INSPIRE with up to 10 authors.</span>
+      <span class="lang-zh">站内论文列表包含 INSPIRE 收录的正式出版成果，作者总数不超过 10 人。</span>
+    </p>
+    <p>
+      <a class="text-link" href="/publications/">
+        <span class="lang-en">Publication list</span>
+        <span class="lang-zh">论文列表</span>
+      </a>
+      ·
+      <a class="text-link" href="https://inspirehep.net/authors/1324890?ui-citation-summary=true">
+        <span class="lang-en">All records on INSPIRE</span>
+        <span class="lang-zh">INSPIRE 全部记录</span>
+      </a>
+    </p>
   </section>
 
   <section class="academic-section academic-section--split" id="collaborations">

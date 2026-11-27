@@ -15,9 +15,11 @@ author_profile: false
       <span class="lang-en">Research Publications</span>
       <span class="lang-zh">研究论文</span>
     </h1>
-    <p class="lang-en">Selected and generated publication records are listed below. Paper titles and journal metadata are kept in their original scholarly form.</p>
-    <p class="lang-zh">下方为论文记录列表。论文题名、期刊和 arXiv 信息保留学术原文格式。</p>
+    <p class="lang-en">Published works indexed by INSPIRE with up to 10 authors.</p>
+    <p class="lang-zh">INSPIRE 收录的正式出版成果，作者总数不超过 10 人。</p>
     <p>
+      <a class="text-link" href="https://inspirehep.net/authors/1324890?ui-citation-summary=true">INSPIRE</a>
+      ·
       <a class="text-link" href="https://scholar.google.com/citations?user=orjQzDgAAAAJ&amp;hl=en">Google Scholar</a>
     </p>
   </header>
