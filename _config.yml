@@ -132,6 +132,7 @@ exclude:
   - 1262200641_引力波与早期宇宙.pdf
   - 2026-06-28-bilingual-academic-site-redesign.md
   - 2026-06-28-clean-unused-site-files.md
+  - AGENTS.md
   - CHANGELOG
   - CLAUDE.md
   - Capfile
